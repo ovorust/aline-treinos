@@ -132,7 +132,10 @@ h1, h2, h3, p { margin-top: 0; }
 .set-dot { height: 3px; flex: 1; overflow: hidden; border-radius: 5px; background: rgba(255,255,255,.1); }
 .set-dot.done { background: #d94147; box-shadow: 0 0 9px rgba(212,58,65,.34); }
 .is-complete .set-dot.done { background: #74d1a0; box-shadow: 0 0 9px rgba(116,209,160,.25); }
+.set-actions { display: flex; gap: 7px; }
 .set-button { display: inline-flex; min-width: 150px; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 0 10px; border: 1px solid rgba(214,64,72,.29); border-radius: 9px; background: rgba(164,22,26,.1); color: #ed979a; cursor: pointer; font-size: 10px; font-weight: 650; transition: border-color .2s, background .2s, color .2s, transform .2s; }
+.undo-button { min-height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; font-size: 10px; }
+.undo-button:hover { color: white; border-color: #77717d; }
 .set-button:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(222,78,85,.62); background: rgba(164,22,26,.21); color: white; }
 .set-button:disabled { border-color: rgba(116,209,160,.16); background: rgba(116,209,160,.07); color: #87d5a7; cursor: default; }
 .set-button svg { width: 14px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -229,7 +232,9 @@ h1, h2, h3, p { margin-top: 0; }
   .set-counter { font-size: 9px; }
   .set-counter strong { font-size: 11px; }
   .set-dots { width: 100%; max-width: none; grid-column: 1/-1; grid-row: 1; }
-  .set-button { min-width: unset; min-height: 33px; grid-column: 1/-1; grid-row: 2; }
+  .set-actions { width: 100%; grid-column: 1/-1; grid-row: 2; }
+  .set-button { min-width: unset; min-height: 33px; flex: 1; }
+  .undo-button { min-height: 33px; }
   .session-footer { font-size: 9px; }
   .dialog-art { height: 194px; }
   .exercise-dialog { width: calc(100% - 26px); border-radius: 21px; }

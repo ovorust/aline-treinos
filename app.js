@@ -132,7 +132,7 @@ function exerciseCard(key, exercise, index, completedSets) {
   const setDots = Array.from({ length: exercise.sets }, (_, i) => `<span class="set-dot ${i < completedSets ? 'done' : ''}" aria-hidden="true"></span>`).join('');
   return `<article class="exercise-card ${complete ? 'is-complete' : ''}" aria-label="${exercise.name}, ${complete ? 'concluído' : `${completedSets} de ${exercise.sets} séries`}" data-exercise="${key}-${index}">
     <div class="exercise-card-head"><span class="exercise-index">${complete ? icon('check') : String(index + 1).padStart(2, '0')}</span><div class="exercise-name-wrap"><h2 class="exercise-name">${exercise.name}</h2><p class="exercise-meta"><strong>${title}</strong> &nbsp;·&nbsp; ${exercise.focus}</p></div><button type="button" class="help-button" data-action="help" data-workout="${key}" data-index="${index}" aria-label="Ver explicação de ${exercise.name}">${icon('info')}<span>Como fazer</span></button></div>
-    <div class="exercise-card-bottom"><span class="set-counter ${complete ? 'complete-copy' : ''}">${complete ? 'Concluído' : `Série <strong>${completedSets + 1}</strong> de ${exercise.sets}`}</span><div class="set-dots" aria-label="${completedSets} de ${exercise.sets} séries concluídas">${setDots}</div><button type="button" class="set-button" data-action="set" data-workout="${key}" data-index="${index}" ${complete ? 'disabled' : ''}>${complete ? `${icon('check')} Tudo feito` : `${icon('check')} Marcar série ${completedSets + 1}`}</button></div>
+    <div class="exercise-card-bottom"><span class="set-counter ${complete ? 'complete-copy' : ''}">${complete ? 'Concluído' : `Série <strong>${completedSets + 1}</strong> de ${exercise.sets}`}</span><div class="set-dots" aria-label="${completedSets} de ${exercise.sets} séries concluídas">${setDots}</div><div class="set-actions">${completedSets > 0 && !complete ? `<button type="button" class="undo-button" data-action="undo-set" data-workout="${key}" data-index="${index}">Desfazer</button>` : ''}<button type="button" class="set-button" data-action="${complete ? 'undo-set' : 'set'}" data-workout="${key}" data-index="${index}">${complete ? 'Desmarcar última série' : `${icon('check')} Marcar série ${completedSets + 1}`}</button></div></div>
   </article>`;
 }
 
@@ -197,6 +197,16 @@ function addSet(key, index) {
   renderWorkout(key);
 }
 
+function undoSet(key, index) {
+  const state = counts(key);
+  if (state.values[index] <= 0) return;
+  state.values[index] -= 1;
+  progress.workouts[key] = state.values;
+  persistProgress();
+  lastCompletion = '';
+  renderWorkout(key);
+}
+
 app.addEventListener('click', (event) => {
   const control = event.target.closest('[data-action]');
   if (!control) return;
@@ -212,6 +222,7 @@ app.addEventListener('click', (event) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   if (action === 'set') addSet(workout, Number(index));
+  if (action === 'undo-set') undoSet(workout, Number(index));
   if (action === 'help') openHelp(workout, Number(index));
 });
 
