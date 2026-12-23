@@ -1,10 +1,10 @@
 const EXERCISES = {
   A: [
-    { name: 'Elevação Pélvica', sets: 4, reps: '12 repetições', focus: 'Glúteos', art: 'hip', description: 'A elevação pélvica trabalha principalmente os glúteos. Apoie as costas no banco e mantenha os pés firmes no chão enquanto eleva o quadril.', tip: 'Suba até alinhar o tronco às coxas. Contraia os glúteos no alto e desça com controle, sem arquear a lombar.' },
-    { name: 'Leg Press', sets: 3, reps: '12 repetições', focus: 'Quadríceps e glúteos', art: 'press', description: 'No leg press, a plataforma se afasta do corpo enquanto você empurra com os pés. Posicione-os na largura dos ombros.', tip: 'Mantenha os joelhos acompanhando a direção dos pés. Desça só até onde conseguir preservar as costas apoiadas.' },
-    { name: 'Cadeira Extensora', sets: 3, reps: '15 repetições', focus: 'Quadríceps', art: 'extension', description: 'Sentada na máquina, estenda os joelhos para levantar o apoio acolchoado e trabalhe a parte da frente das coxas.', tip: 'Ajuste o rolo sobre o peito do pé. Estenda sem dar impulso e retorne devagar, sem deixar o peso cair.' },
-    { name: 'Cadeira Abdutora', sets: 3, reps: '20 repetições', focus: 'Glúteos laterais', art: 'abduction', description: 'Na cadeira abdutora, empurre as almofadas para fora com os joelhos para ativar a lateral dos glúteos.', tip: 'Mantenha as costas apoiadas e abra as pernas com controle. Faça uma breve pausa na abertura antes de voltar.' },
     { name: 'Agachamento no Smith', sets: 3, reps: '8–10 repetições', focus: 'Pernas e glúteos', art: 'squat', description: 'O Smith guia a barra em um trilho vertical enquanto você agacha. Posicione a barra sobre a parte alta das costas.', tip: 'Desça dobrando os joelhos e levando o quadril para trás. Mantenha os calcanhares apoiados e o tronco firme.' },
+    { name: 'Leg Press', sets: 3, reps: '12 repetições', focus: 'Quadríceps e glúteos', art: 'press', description: 'No leg press, a plataforma se afasta do corpo enquanto você empurra com os pés. Posicione-os na largura dos ombros.', tip: 'Mantenha os joelhos acompanhando a direção dos pés. Desça só até onde conseguir preservar as costas apoiadas.' },
+    { name: 'Cadeira Flexora', sets: 3, reps: '12 repetições', focus: 'Posterior de coxa', art: 'legcurl', description: 'Sentada na máquina, dobre os joelhos para puxar o rolo para baixo e trabalhar a parte de trás das coxas.', tip: 'Alinhe os joelhos ao eixo da máquina, ajuste os apoios e retorne devagar sem levantar o quadril.' },
+    { name: 'Cadeira Abdutora', sets: 3, reps: '20 repetições', focus: 'Glúteos laterais', art: 'abduction', description: 'Na cadeira abdutora, empurre as almofadas para fora com os joelhos para ativar a lateral dos glúteos.', tip: 'Mantenha as costas apoiadas e abra as pernas com controle. Faça uma breve pausa na abertura antes de voltar.' },
+    { name: 'Extensão de Quadril na Polia', sets: 3, reps: '12 por perna', focus: 'Glúteos', art: 'kickback', description: 'Com uma tornozeleira presa à polia baixa, leve uma perna para trás mantendo o tronco estável. Repita do outro lado.', tip: 'Segure um apoio, mantenha o abdômen firme e evite arquear a lombar. Volte com controle.' },
     { name: 'Elevação de Pernas na Barra', sets: 4, reps: 'Até a falha', focus: 'Abdômen', art: 'raise', description: 'Pendure-se na barra e eleve os joelhos ou as pernas, usando o abdômen para controlar o movimento.', tip: 'Evite embalar o corpo. Suba as pernas com controle e desça devagar; pare quando não conseguir manter a técnica.' },
   ],
   B: [
@@ -39,12 +39,15 @@ function loadProgress() {
     const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     const today = localDayKey();
     if (saved.date !== today) return { date: today, workouts: {} };
-    return { date: today, workouts: saved.workouts && typeof saved.workouts === 'object' ? saved.workouts : {} };
+    const workouts = saved.workouts && typeof saved.workouts === 'object' ? saved.workouts : {};
+    if (saved.planA !== 'pernas-v2') delete workouts.A;
+    return { date: today, planA: 'pernas-v2', workouts };
   } catch { return { date: localDayKey(), workouts: {} }; }
 }
 
 function persistProgress() {
   progress.date = localDayKey();
+  progress.planA = 'pernas-v2';
   try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch { /* App continues if the browser blocks storage. */ }
 }
 
@@ -149,6 +152,17 @@ const artParts = {
   lateral: { equipment: '<path class="machine" d="M98 156h160m-84-3V71m-45-7-11-9m85 9 11-9"/><rect class="machine" x="45" y="48" width="21" height="9" rx="3"/><rect class="machine" x="234" y="48" width="21" height="9" rx="3"/>', body: '<circle class="head" cx="174" cy="53" r="13"/><path class="figure" d="m174 67v51m-2-39-41-21-35 4m0 0-13-6m85 23 41-21 33 4m0 0 13-6m-81 62-22 27-11 8m33-35 22 28 10 6"/><path class="highlight" d="m172 80-41-21m45 21 41-21"/><path class="arrow" d="M104 83 91 66m2 11-2-11 10 5m127 12 13-17m-2 11 2-11-10 5"/>', muscle: '<path class="muscle" d="m159 72 14 0 3 13-10 5-10-9Z"/><path class="muscle" d="m178 72 14 0 4 9-10 9-9-5Z"/>' },
   curl: { equipment: '<path class="machine" d="M97 156h152m-76-2V70m-13-3h25m-34 67h45"/>', body: '<circle class="head" cx="174" cy="53" r="13"/><path class="figure" d="m174 67v53m-1-40-20 24 13 20m7-44 22 23-11 21m-11-4-13 23-7 7m30-30 18 22 4 10m-45-84-17-7-17 3m78 4 15-6"/><path class="highlight" d="m154 104 13 20m18-20-9 20"/><path class="arrow" d="m148 107 1-20m-5 7 5-7 5 7m28 13 2-20m-5 7 5-7 5 7"/>', muscle: '<path class="muscle" d="m149 99 10 2 10 15-8 7-15-17Z"/><path class="muscle" d="m179 103 10-4 5 7-9 14-9-7Z"/>' },
   pushdown: { equipment: '<path class="machine" d="M89 44v-12h105v12m-93-11v24m84-24v24m-44-23v27m-12-1h24m-42 4h61m-41 2 0 18m-12 0h24"/>', body: '<circle class="head" cx="155" cy="56" r="13"/><path class="figure" d="m155 70v48m-1-36-20-2m20 2 20-2m-40 0 5 32 9 15m27-47-5 34-9 13m-8-11-15 32-8 8m27-40 14 32 9 8"/><path class="highlight" d="m174 83-5 32-9 12"/><path class="arrow" d="M190 84v28m-5-7 5 7 5-7"/>', muscle: '<path class="muscle" d="m163 92 11-9 9 7-4 22-10 7-9-7Z"/>' },
+};
+
+artParts.legcurl = {
+  equipment: '<path class="machine" d="M100 160h190m-150-2V82h80v76m-80-36h80m-55 0v35m55-15h34v10h-34"/>',
+  body: '<circle class="head" cx="139" cy="57" r="13"/><path class="figure" d="m135 71-5 39 32 13 49 0 10 27m-82-75-22 19-18 5m63 24 41 1 12 25"/><path class="highlight" d="m212 125 10 25"/><path class="arrow" d="M239 119v24m-5-7 5 7 5-7"/>',
+  muscle: '<path class="muscle" d="m163 123 35 1 12 5-5 7-42-6Z"/>'
+};
+artParts.kickback = {
+  equipment: '<path class="machine" d="M89 158h206m-176-3V39h26v119m-24-105h24m-22 87 104 8"/>',
+  body: '<circle class="head" cx="161" cy="53" r="13"/><path class="figure" d="m157 67-9 43 5 42m5-77-22 8-15-4m30 31 35 18 34 15"/><path class="highlight" d="m150 110 34 18"/><path class="arrow" d="M208 120q17 1 25 13m-9-3 9 3-1-9"/>',
+  muscle: '<path class="muscle" d="m144 104 13 2 14 12-8 9-20-10Z"/>'
 };
 
 function exerciseArt(exercise) {
