@@ -1,11 +1,11 @@
 const EXERCISES = {
   A: [
-    { name: 'Agachamento no Smith', sets: 3, reps: '8–10 repetições', focus: 'Pernas e glúteos', art: 'squat', description: 'O Smith guia a barra em um trilho vertical enquanto você agacha. Posicione a barra sobre a parte alta das costas.', tip: 'Desça dobrando os joelhos e levando o quadril para trás. Mantenha os calcanhares apoiados e o tronco firme.' },
-    { name: 'Leg Press', sets: 3, reps: '12 repetições', focus: 'Quadríceps e glúteos', art: 'press', description: 'No leg press, a plataforma se afasta do corpo enquanto você empurra com os pés. Posicione-os na largura dos ombros.', tip: 'Mantenha os joelhos acompanhando a direção dos pés. Desça só até onde conseguir preservar as costas apoiadas.' },
-    { name: 'Cadeira Flexora', sets: 3, reps: '12 repetições', focus: 'Posterior de coxa', art: 'legcurl', description: 'Sentada na máquina, dobre os joelhos para puxar o rolo para baixo e trabalhar a parte de trás das coxas.', tip: 'Alinhe os joelhos ao eixo da máquina, ajuste os apoios e retorne devagar sem levantar o quadril.' },
-    { name: 'Cadeira Abdutora', sets: 3, reps: '20 repetições', focus: 'Glúteos laterais', art: 'abduction', description: 'Na cadeira abdutora, empurre as almofadas para fora com os joelhos para ativar a lateral dos glúteos.', tip: 'Mantenha as costas apoiadas e abra as pernas com controle. Faça uma breve pausa na abertura antes de voltar.' },
-    { name: 'Extensão de Quadril na Polia', sets: 3, reps: '12 por perna', focus: 'Glúteos', art: 'kickback', description: 'Com uma tornozeleira presa à polia baixa, leve uma perna para trás mantendo o tronco estável. Repita do outro lado.', tip: 'Segure um apoio, mantenha o abdômen firme e evite arquear a lombar. Volte com controle.' },
-    { name: 'Elevação de Pernas na Barra', sets: 4, reps: 'Até a falha', focus: 'Abdômen', art: 'raise', description: 'Pendure-se na barra e eleve os joelhos ou as pernas, usando o abdômen para controlar o movimento.', tip: 'Evite embalar o corpo. Suba as pernas com controle e desça devagar; pare quando não conseguir manter a técnica.' },
+    { name: 'Stiff com halteres', sets: 3, reps: '10–12 repetições', focus: 'Posterior e glúteo máximo', art: 'stiff', description: 'Leve o quadril para trás enquanto baixa os halteres junto às pernas. Trabalha a parte posterior das coxas e os glúteos.', tip: 'Mantenha os joelhos levemente flexionados e a coluna neutra. Suba com controle.' },
+    { name: 'Agachamento búlgaro', sets: 3, reps: '10 por perna', focus: 'Quadríceps e glúteos', art: 'bulgarian', description: 'Apoie o pé de trás em um banco e agache sobre a perna da frente. Repita do outro lado.', tip: 'Mantenha o pé da frente firme e o joelho na direção dos dedos. Use apoio para equilíbrio se precisar.' },
+    { name: 'Mesa flexora', sets: 3, reps: '12–15 repetições', focus: 'Posterior de coxa', art: 'lyingcurl', description: 'Deitada de barriga para baixo na máquina, dobre os joelhos para levar o rolo em direção aos glúteos.', tip: 'Ajuste o rolo acima dos calcanhares e mantenha o quadril apoiado. Desça devagar.' },
+    { name: 'Abdução de quadril no cabo', sets: 3, reps: '15 por perna', focus: 'Glúteo médio e mínimo', art: 'cableabduction', description: 'Com a tornozeleira na polia baixa, leve a perna para o lado, afastando-a do corpo. Repita do outro lado.', tip: 'Segure o apoio e mantenha a pelve estável. Evite inclinar o tronco para compensar.' },
+    { name: 'Cadeira adutora', sets: 3, reps: '12–15 repetições', focus: 'Parte interna das coxas', art: 'adduction', description: 'Sentada na máquina, aproxime as pernas contra as almofadas para trabalhar os adutores.', tip: 'Mantenha as costas apoiadas e controle a abertura e o fechamento das pernas.' },
+    { name: 'Panturrilha em pé', sets: 4, reps: '12–15 repetições', focus: 'Panturrilhas', art: 'calf', description: 'Em pé, eleve os calcanhares ficando na ponta dos pés e desça com controle.', tip: 'Use um apoio firme e faça uma pausa no alto. Evite quicar ou travar os joelhos.' },
   ],
   B: [
     { name: 'Supino na máquina', sets: 3, reps: '12 repetições', focus: 'Peito', art: 'chest', description: 'A máquina de supino conduz o movimento à frente do peito para trabalhar a musculatura peitoral.', tip: 'Ajuste os pegadores na altura do peito. Empurre sem travar os cotovelos e retorne devagar.' },
@@ -40,14 +40,14 @@ function loadProgress() {
     const today = localDayKey();
     if (saved.date !== today) return { date: today, workouts: {} };
     const workouts = saved.workouts && typeof saved.workouts === 'object' ? saved.workouts : {};
-    if (saved.planA !== 'pernas-v2') delete workouts.A;
-    return { date: today, planA: 'pernas-v2', workouts };
+    if (saved.planA !== 'pernas-v3') delete workouts.A;
+    return { date: today, planA: 'pernas-v3', workouts };
   } catch { return { date: localDayKey(), workouts: {} }; }
 }
 
 function persistProgress() {
   progress.date = localDayKey();
-  progress.planA = 'pernas-v2';
+  progress.planA = 'pernas-v3';
   try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch { /* App continues if the browser blocks storage. */ }
 }
 
@@ -163,6 +163,37 @@ artParts.kickback = {
   equipment: '<path class="machine" d="M89 158h206m-176-3V39h26v119m-24-105h24m-22 87 104 8"/>',
   body: '<circle class="head" cx="161" cy="53" r="13"/><path class="figure" d="m157 67-9 43 5 42m5-77-22 8-15-4m30 31 35 18 34 15"/><path class="highlight" d="m150 110 34 18"/><path class="arrow" d="M208 120q17 1 25 13m-9-3 9 3-1-9"/>',
   muscle: '<path class="muscle" d="m144 104 13 2 14 12-8 9-20-10Z"/>'
+};
+
+artParts.stiff = {
+  equipment: '<path class="machine" d="M95 158h166m-103-50h22m-25-6v12m28-12v12m17 6h22m-25-6v12m28-12v12"/>',
+  body: '<circle class="head" cx="164" cy="60" r="12"/><path class="figure" d="m160 73-27 31 10 23-2 29m-8-52 34 16 1 36m-9-82 14 21 4 15m-27-32 9 23 3 18"/><path class="highlight" d="m133 104 10 23m-10-23 25 15"/><path class="arrow" d="M194 83q-15 3-24 14m4-9-4 9 10-1"/>',
+  muscle: '<path class="muscle" d="m128 100 13-2 11 13-12 10-14-14Z"/>'
+};
+artParts.bulgarian = {
+  equipment: '<path class="machine" d="M66 158h232m-207-4v-25h68v25m-70-25h75"/>',
+  body: '<circle class="head" cx="177" cy="52" r="12"/><path class="figure" d="m176 65 2 43-28 26-29-5m57-21 40 14-9 33h21m-52-79-17 21 17 11"/><path class="highlight" d="m178 108 40 14-9 25"/><path class="arrow" d="M238 78v28m-5-7 5 7 5-7"/>',
+  muscle: '<path class="muscle" d="m177 104 19 4 21 12-5 10-31-12Z"/>'
+};
+artParts.lyingcurl = {
+  equipment: '<path class="machine" d="M75 158h225m-180-2v-36h120v36m-127-36h132m-1 4 19-25h17v12h-17"/>',
+  body: '<circle class="head" cx="107" cy="93" r="12"/><path class="figure" d="m119 101 40 10 40 4 38-3 18-28m-136 17-13 16-15 1m101-3 40 8 24-22"/><path class="highlight" d="m162 111 33 4 34-3"/><path class="arrow" d="M270 112q4-19-10-33m1 9-1-9 9 3"/>',
+  muscle: '<path class="muscle" d="m161 105 37 3 23-1-1 10-51 2Z"/>'
+};
+artParts.cableabduction = {
+  equipment: '<path class="machine" d="M65 158h221m-194-2V36h20v120m-10-106v92m1 0 83 12"/>',
+  body: '<circle class="head" cx="162" cy="48" r="12"/><path class="figure" d="m162 61 0 48-7 47h-15m22-47 40 25 26 17h15m-81-78-23 15-28-5m51-10 17 25-6 15"/><path class="highlight" d="m162 109 37 24"/><path class="arrow" d="M208 109q17 2 25 15m-9-4 9 4-1-9"/>',
+  muscle: '<path class="muscle" d="m158 101 12 1 12 13-10 7-17-12Z"/>'
+};
+artParts.adduction = {
+  equipment: '<path class="machine" d="M98 157h197m-153-2V81h81v74m-78-71h78m-64 37h63m-42 0v35m-21-1h46"/>',
+  body: '<circle class="head" cx="164" cy="56" r="12"/><path class="figure" d="m160 69-4 39 28 17-20 27m-8-44 38 12 28 29m-62-76-23 17-8 22m51 10-4 30"/><path class="highlight" d="m160 109 23 16m-21-16 29 11"/><path class="arrow" d="M147 119l17 2m-6-5 6 5-7 4m68-8-17 4m6-6-6 6 8 3"/>',
+  muscle: '<path class="muscle" d="m158 108 24 10 4 10-10 3-22-17Z"/>'
+};
+artParts.calf = {
+  equipment: '<path class="machine" d="M91 159h196m-160-3V34h91v122m-88-112h85m-67 101h58v12h-58"/>',
+  body: '<circle class="head" cx="174" cy="54" r="12"/><path class="figure" d="m174 67 0 45-9 31 4 9 15 0m-10-40 16 29-3 12 15 0m-28-75-21 10-16-7m37-3 22 10 15-7"/><path class="highlight" d="m165 122-3 16m27-16 4 15"/><path class="arrow" d="M224 139v-24m-5 7 5-7 5 7"/>',
+  muscle: '<path class="muscle" d="m161 117 9 1-2 18-8 3-3-11Z"/>'
 };
 
 function exerciseArt(exercise) {
