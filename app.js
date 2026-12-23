@@ -8,12 +8,12 @@ const EXERCISES = {
     { name: 'Panturrilha em pé', sets: 4, reps: '12–15 repetições', focus: 'Panturrilhas', art: 'calf', description: 'Em pé, eleve os calcanhares ficando na ponta dos pés e desça com controle.', tip: 'Use um apoio firme e faça uma pausa no alto. Evite quicar ou travar os joelhos.' },
   ],
   B: [
-    { name: 'Supino na máquina', sets: 3, reps: '12 repetições', focus: 'Peito', art: 'chest', description: 'A máquina de supino conduz o movimento à frente do peito para trabalhar a musculatura peitoral.', tip: 'Ajuste os pegadores na altura do peito. Empurre sem travar os cotovelos e retorne devagar.' },
-    { name: 'Remada baixa', sets: 4, reps: '12 repetições', focus: 'Costas', art: 'row', description: 'Sentada diante da polia baixa, traga o pegador em direção ao abdômen e trabalhe as costas.', tip: 'Sente-se ereta, mantenha o peito aberto e conduza os cotovelos para trás. Evite balançar o tronco.' },
-    { name: 'Remada pronada', sets: 3, reps: '12 repetições', focus: 'Costas', art: 'bentrow', description: 'Com pegada pronada, puxe o peso em direção ao tronco. A pegada pronada mantém as palmas das mãos voltadas para baixo.', tip: 'Incline o tronco com a coluna neutra. Traga os cotovelos para trás e abaixe o peso sem arredondar as costas.' },
-    { name: 'Elevação lateral com haltere', sets: 2, reps: '15 repetições', focus: 'Ombros', art: 'lateral', description: 'Em pé, eleve os halteres pelas laterais até próximo da altura dos ombros para trabalhar a região lateral dos ombros.', tip: 'Use um peso que permita controlar a descida. Mantenha os cotovelos levemente dobrados e os ombros longe das orelhas.' },
-    { name: 'Rosca Martelo com haltere', sets: 3, reps: '12 repetições', focus: 'Braços', art: 'curl', description: 'Com os halteres ao lado do corpo e as palmas voltadas uma para a outra, flexione os cotovelos para levar os pesos até os ombros.', tip: 'Mantenha os cotovelos perto do corpo e o punho neutro. Suba sem balançar o tronco e desça com calma.' },
-    { name: 'Tríceps na polia com corda', sets: 3, reps: '12 repetições', focus: 'Tríceps', art: 'pushdown', description: 'Na polia alta com corda, estenda os cotovelos para levar as mãos para baixo e ativar o tríceps.', tip: 'Prenda os cotovelos junto ao corpo. Estenda os braços e separe as pontas da corda ao final do movimento.' },
+    { name: 'Supino inclinado com halteres', sets: 3, reps: '12 repetições', focus: 'Peito', art: 'incline', description: 'Deitada em um banco inclinado, empurre os halteres para cima. Trabalha a parte superior do peito, os ombros e os tríceps.', tip: 'Mantenha os pés apoiados e desça os halteres com controle, sem abrir demais os cotovelos.' },
+    { name: 'Puxada alta com pegada neutra', sets: 3, reps: '12 repetições', focus: 'Costas', art: 'pulldown', description: 'Sentada na polia alta, puxe o pegador com as palmas voltadas uma para a outra em direção ao peito.', tip: 'Conduza os cotovelos para baixo e evite balançar o tronco.' },
+    { name: 'Pulldown com braços estendidos', sets: 3, reps: '12–15 repetições', focus: 'Costas', art: 'straightpull', description: 'Na polia alta, leve o pegador de cima até perto das coxas, mantendo os braços quase estendidos. Trabalha os dorsais.', tip: 'Incline levemente o tronco e mantenha os cotovelos suavemente flexionados. Volte com controle.' },
+    { name: 'Crucifixo inverso na máquina', sets: 3, reps: '15 repetições', focus: 'Ombro posterior', art: 'reversefly', description: 'Sentada de frente para o apoio da máquina, abra os braços para os lados, trabalhando a parte posterior dos ombros.', tip: 'Mantenha o peito apoiado e os cotovelos levemente dobrados. Evite encolher os ombros.' },
+    { name: 'Rosca direta com barra W', sets: 3, reps: '12 repetições', focus: 'Bíceps', art: 'ezcurl', description: 'Segure a barra W com as palmas para cima e flexione os cotovelos para subir a barra.', tip: 'Mantenha os cotovelos próximos ao corpo e desça sem balançar o tronco.' },
+    { name: 'Tríceps francês na polia com corda', sets: 3, reps: '12 repetições', focus: 'Tríceps', art: 'overhead', description: 'De costas para a polia, leve a corda atrás da cabeça e estenda os cotovelos para trabalhar o tríceps.', tip: 'Mantenha os braços próximos à cabeça e evite arquear a lombar.' },
   ],
 };
 
@@ -41,13 +41,15 @@ function loadProgress() {
     if (saved.date !== today) return { date: today, workouts: {} };
     const workouts = saved.workouts && typeof saved.workouts === 'object' ? saved.workouts : {};
     if (saved.planA !== 'pernas-v3') delete workouts.A;
-    return { date: today, planA: 'pernas-v3', workouts };
+    if (saved.planB !== 'superiores-v2') delete workouts.B;
+    return { date: today, planA: 'pernas-v3', planB: 'superiores-v2', workouts };
   } catch { return { date: localDayKey(), workouts: {} }; }
 }
 
 function persistProgress() {
   progress.date = localDayKey();
   progress.planA = 'pernas-v3';
+  progress.planB = 'superiores-v2';
   try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch { /* App continues if the browser blocks storage. */ }
 }
 
@@ -194,6 +196,37 @@ artParts.calf = {
   equipment: '<path class="machine" d="M91 159h196m-160-3V34h91v122m-88-112h85m-67 101h58v12h-58"/>',
   body: '<circle class="head" cx="174" cy="54" r="12"/><path class="figure" d="m174 67 0 45-9 31 4 9 15 0m-10-40 16 29-3 12 15 0m-28-75-21 10-16-7m37-3 22 10 15-7"/><path class="highlight" d="m165 122-3 16m27-16 4 15"/><path class="arrow" d="M224 139v-24m-5 7 5-7 5 7"/>',
   muscle: '<path class="muscle" d="m161 117 9 1-2 18-8 3-3-11Z"/>'
+};
+
+artParts.incline = {
+  equipment: '<path class="machine" d="M93 157h200m-160-3 39-66 48 32m-46-31 13-16 43 34m-61 20v30"/>',
+  body: '<circle class="head" cx="147" cy="69" r="12"/><path class="figure" d="m155 80 30 30 32 15 18 29h22m-86-61-17-13-3-25m31 47 17-19 0-25"/><path class="highlight" d="m157 83 23 22"/><path class="arrow" d="M215 70V43m-5 7 5-7 5 7"/>',
+  muscle: '<path class="muscle" d="m155 81 17 8 12 15-10 5-19-19Z"/>'
+};
+artParts.pulldown = {
+  equipment: '<path class="machine" d="M85 158h210m-178-3V34h150v124m-74-124v23m-26 0h52m-41 61h48v10h-48m23 0v28"/>',
+  body: '<circle class="head" cx="198" cy="74" r="12"/><path class="figure" d="m198 87 0 34 28 15 14 19m-42-61-25-15 0-20m25 35 23-15 0-20"/><path class="highlight" d="m189 92 9 24 9-24"/><path class="arrow" d="M244 62v29m-5-7 5 7 5-7"/>',
+  muscle: '<path class="muscle" d="m186 90 12 4 12-4-4 21-8 5-9-5Z"/>'
+};
+artParts.straightpull = {
+  equipment: '<path class="machine" d="M80 158h220m-194-3V34h35v124m-30-113h25m-19 4 54 30m-9 0h28"/>',
+  body: '<circle class="head" cx="210" cy="62" r="12"/><path class="figure" d="m206 75-19 40 1 40h-15m14-40 25 39h17m-28-73-17 24-19 11"/><path class="highlight" d="m199 82-12 27"/><path class="arrow" d="M159 81q-7 19 1 34m-7-5 7 5 3-8"/>',
+  muscle: '<path class="muscle" d="m192 86 10 1-8 22-10 4Z"/>'
+};
+artParts.reversefly = {
+  equipment: '<path class="machine" d="M83 158h211m-187-3V48h167v107m-164-94h162m-101 61h48v11h-48m22 0v24"/>',
+  body: '<circle class="head" cx="194" cy="54" r="12"/><path class="figure" d="m194 67 0 53 28 16 13 19m-41-74-41-6-29 5m70 1 39-6 28 5"/><path class="highlight" d="m194 77-34-4m34 4 34-4"/><path class="arrow" d="M151 63l-20-6m7-3-7 3 5 6m103 0 20-6m-7-3 7 3-5 6"/>',
+  muscle: '<path class="muscle" d="m174 72 20 3 20-3-5 12-15 4-16-4Z"/>'
+};
+artParts.ezcurl = {
+  equipment: '<path class="machine" d="M95 158h199m-141-54 14-5 13 5 14-5 14 5m-57-6v12m58-12v12"/>',
+  body: '<circle class="head" cx="185" cy="48" r="12"/><path class="figure" d="m185 61 0 53-13 41h-14m27-41 16 41h15m-32-76-18 23 17-2m19-21 14 22-16-2"/><path class="highlight" d="m167 98 12-15m34 15-10-15"/><path class="arrow" d="M145 99V78m-5 7 5-7 5 7"/>',
+  muscle: '<path class="muscle" d="m169 88 7-9 6 5-9 15-7-2Z"/>'
+};
+artParts.overhead = {
+  equipment: '<path class="machine" d="M87 158h205m-181-3V34h34v123m-29-110h23m-9 4 47 15"/>',
+  body: '<circle class="head" cx="191" cy="59" r="12"/><path class="figure" d="m191 72 0 43-13 40h-14m27-40 16 40h15m-32-76-17-18 8-22m10 40 17-18-8-22"/><path class="highlight" d="m174 62 7-19m26 19-7-19"/><path class="arrow" d="M223 57V35m-5 7 5-7 5 7"/>',
+  muscle: '<path class="muscle" d="m172 59 8-17 6 2-7 22Z"/>'
 };
 
 function exerciseArt(exercise) {
