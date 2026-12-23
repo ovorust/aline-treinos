@@ -1,7 +1,7 @@
 const EXERCISES = {
   A: [
     { name: 'Stiff com halteres', sets: 3, reps: '10–12 repetições', focus: 'Posterior e glúteo máximo', art: 'stiff', description: 'Leve o quadril para trás enquanto baixa os halteres junto às pernas. Trabalha a parte posterior das coxas e os glúteos.', tip: 'Mantenha os joelhos levemente flexionados e a coluna neutra. Suba com controle.' },
-    { name: 'Agachamento búlgaro', sets: 3, reps: '10 por perna', focus: 'Quadríceps e glúteos', art: 'bulgarian', description: 'Apoie o pé de trás em um banco e agache sobre a perna da frente. Repita do outro lado.', tip: 'Mantenha o pé da frente firme e o joelho na direção dos dedos. Use apoio para equilíbrio se precisar.' },
+    { name: 'Agachamento no hack', sets: 3, reps: '10–12 repetições', focus: 'Quadríceps e glúteos', art: 'hack', description: 'Na máquina hack, apoie as costas no encosto e os ombros nas almofadas. Flexione os joelhos para descer e empurre a plataforma para subir.', tip: 'Mantenha os pés inteiros na plataforma e os joelhos na direção dos dedos. Desça até onde conseguir manter a lombar apoiada.' },
     { name: 'Mesa flexora', sets: 3, reps: '12–15 repetições', focus: 'Posterior de coxa', art: 'lyingcurl', description: 'Deitada de barriga para baixo na máquina, dobre os joelhos para levar o rolo em direção aos glúteos.', tip: 'Ajuste o rolo acima dos calcanhares e mantenha o quadril apoiado. Desça devagar.' },
     { name: 'Abdução de quadril no cabo', sets: 3, reps: '15 por perna', focus: 'Glúteo médio e mínimo', art: 'cableabduction', description: 'Com a tornozeleira na polia baixa, leve a perna para o lado, afastando-a do corpo. Repita do outro lado.', tip: 'Segure o apoio e mantenha a pelve estável. Evite inclinar o tronco para compensar.' },
     { name: 'Cadeira adutora', sets: 3, reps: '12–15 repetições', focus: 'Parte interna das coxas', art: 'adduction', description: 'Sentada na máquina, aproxime as pernas contra as almofadas para trabalhar os adutores.', tip: 'Mantenha as costas apoiadas e controle a abertura e o fechamento das pernas.' },
@@ -41,14 +41,16 @@ function loadProgress() {
     if (saved.date !== today) return { date: today, workouts: {} };
     const workouts = saved.workouts && typeof saved.workouts === 'object' ? saved.workouts : {};
     if (saved.planA !== 'pernas-v3') delete workouts.A;
+    else if (saved.planARevision !== 'hack-v1' && Array.isArray(workouts.A)) workouts.A[1] = 0;
     if (saved.planB !== 'superiores-v2') delete workouts.B;
-    return { date: today, planA: 'pernas-v3', planB: 'superiores-v2', workouts };
+    return { date: today, planA: 'pernas-v3', planARevision: 'hack-v1', planB: 'superiores-v2', workouts };
   } catch { return { date: localDayKey(), workouts: {} }; }
 }
 
 function persistProgress() {
   progress.date = localDayKey();
   progress.planA = 'pernas-v3';
+  progress.planARevision = 'hack-v1';
   progress.planB = 'superiores-v2';
   try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch { /* App continues if the browser blocks storage. */ }
 }
@@ -227,6 +229,12 @@ artParts.overhead = {
   equipment: '<path class="machine" d="M87 158h205m-181-3V34h34v123m-29-110h23m-9 4 47 15"/>',
   body: '<circle class="head" cx="191" cy="59" r="12"/><path class="figure" d="m191 72 0 43-13 40h-14m27-40 16 40h15m-32-76-17-18 8-22m10 40 17-18-8-22"/><path class="highlight" d="m174 62 7-19m26 19-7-19"/><path class="arrow" d="M223 57V35m-5 7 5-7 5 7"/>',
   muscle: '<path class="muscle" d="m172 59 8-17 6 2-7 22Z"/>'
+};
+
+artParts.hack = {
+  equipment: '<path class="machine" d="M80 158h220m-181-4 62-119h19l-61 119m40-112 26 13-54 100m-50-1 49 0 12-10h-43Z"/>',
+  body: '<circle class="head" cx="180" cy="61" r="12"/><path class="figure" d="m176 74-24 36 32 14-34 25h24m-22-39-17 25-24 14m59-68 10 15 12-8"/><path class="highlight" d="m152 110 31 14-33 25"/><path class="arrow" d="m221 74 13-25m-9 5 9-5 0 10"/>',
+  muscle: '<path class="muscle" d="m148 105 13 2 22 12-7 10-26-14Z"/>'
 };
 
 function exerciseArt(exercise) {
